@@ -1,0 +1,5 @@
+.venv-training/
+**/dataset/
+**/runs/
+__pycache__/
+*.pyc

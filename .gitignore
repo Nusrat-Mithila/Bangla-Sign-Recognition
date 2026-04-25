@@ -1,0 +1,35 @@
+service-account.json
+.DS_Store
+
+# Virtual environments
+.venv/
+.venv-labelstudio/
+
+# Images (too large for git, use shared drive)
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Label Studio local DB (not portable - use export scripts instead)
+label_studio.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+
+# Model weights (download via ultralytics / HF on demand)
+*.pt
+*.onnx
+
+# Local editor / tooling
+.claude/settings.local.json
+
+# Annotation checkpoints (keep latest, ignore timestamped backups)
+data/annotations/annotations_2*.json
+
+# Training artifacts (regenerated on each run)
+training/.venv-training/
+training/**/dataset/
+training/**/runs/
+training/**/__pycache__/

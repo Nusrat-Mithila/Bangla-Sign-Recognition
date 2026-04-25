@@ -1,0 +1,38 @@
+seed: 42
+min_annotations: 1
+data:
+  annotations_json: ../../data/annotations/annotations_latest.json
+  images_dir: ../../shop-image-download/a-selected
+engines:
+  paddleocr:
+    enabled: true
+    # PaddleOCR's mainline multilingual rec models do not include Bangla (no
+    # bangla_PP-OCRv3_rec exists publicly; tracked in PaddleOCR discussion #17776).
+    # We keep lang='en' here as a sanity check / placebo — predictably bad on
+    # Bangla. The fair Paddle-family Bangla baseline is paddleocr_vl below.
+    lang: en
+    use_angle_cls: true
+  paddleocr_vl:
+    enabled: true
+    # PaddleOCR-VL-1.5 — a 0.9B-parameter VLM released 2026-01-29 that does
+    # support Bangla. Apache-2.0. ~1GB BF16 on disk; here we run float32 on CPU
+    # because the box has no CUDA path (AMD RX 7600 + torch-directml too flaky for VLMs).
+    model_id: PaddlePaddle/PaddleOCR-VL-1.5
+    device: cpu             # auto | cpu | cuda
+    dtype: float32          # float32 | float16 | bfloat16
+    prompt: "OCR:"
+    max_new_tokens: 256
+    # Cap longest side to keep CPU inference tractable. The visual encoder scales
+    # ~quadratically with pixel count; 896 is a typical ViT-ish input that preserves
+    # signboard legibility while keeping per-image inference under ~2 min on CPU.
+    # Set to 0 to disable resizing.
+    max_image_side: 896
+  easyocr:
+    enabled: true
+    lang_list: [bn, en]
+    gpu: false
+  tesseract:
+    enabled: true
+    lang: "ben+eng"          # Bangla + English since signboards are mixed
+    psm: 6                    # page segmentation mode 6 = "single uniform block of text"
+    cmd_path: null            # null -> auto-detect tesseract.exe; override if non-standard install

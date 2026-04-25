@@ -1,0 +1,17 @@
+seed: 42
+min_annotations: 10
+split:
+  train: 0.80
+  val: 0.15
+  test: 0.05
+model:
+  base: yolov8n.pt
+  image_size: 640
+  epochs: 50
+  batch: 8
+  patience: 10
+data:
+  annotations_json: ../../data/annotations/annotations_latest.json
+  images_dir: ../../shop-image-download/a-selected
+class_map:
+  signboard: 0

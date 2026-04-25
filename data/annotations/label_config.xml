@@ -1,0 +1,34 @@
+<View>
+  <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="true"/>
+
+  <Header value="Step 1: Draw SIGNBOARD bounding boxes (blue)"/>
+  <RectangleLabels name="label" toName="image">
+    <Label value="signboard" background="#4A90D9"/>
+  </RectangleLabels>
+
+  <Header value="Step 2: Draw TEXT REGION boxes with semantic role"/>
+  <RectangleLabels name="text_regions" toName="image">
+    <Label value="business_name" background="#2ECC71"/>
+    <Label value="address" background="#E67E22"/>
+    <Label value="phone" background="#E74C3C"/>
+    <Label value="slogan" background="#9B59B6"/>
+    <Label value="license_number" background="#1ABC9C"/>
+    <Label value="category" background="#F1C40F"/>
+    <Label value="proprietor" background="#E91E63"/>
+    <Label value="other_text" background="#95A5A6"/>
+  </RectangleLabels>
+
+  <Header value="Step 3: Transcription (click a text region, then type)"/>
+  <TextArea name="transcription" toName="image"
+            perRegion="true" editable="true"
+            placeholder="Type the exact text in this region"/>
+
+  <Header value="Step 4: Script type (click a text region, then select)"/>
+  <Choices name="script" toName="image"
+           perRegion="true" choice="single">
+    <Choice value="bangla"/>
+    <Choice value="english"/>
+    <Choice value="numeric"/>
+    <Choice value="mixed"/>
+  </Choices>
+</View>

@@ -1,0 +1,26 @@
+seed: 42
+min_annotations: 50
+split:
+  train: 0.80
+  val: 0.15
+  test: 0.05
+labels:
+  - O
+  - business_name
+  - address
+  - phone
+  - slogan
+  - license_number
+  - category
+  - proprietor
+  - other_text
+model:
+  base: microsoft/layoutlmv3-base   # detectron2 not available on Windows, so can't use layoutxlm. Bangla tokenization is suboptimal; revisit later.
+  image_size: 224
+  epochs: 20
+  batch: 2                   # RX 7600 has only 4 GB VRAM; bump with grad_accum if needed
+  grad_accum_steps: 2
+  learning_rate: 5e-5
+data:
+  annotations_json: ../../data/annotations/annotations_latest.json
+  images_dir: ../../shop-image-download/a-selected
